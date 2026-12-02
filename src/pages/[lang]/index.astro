@@ -27,15 +27,18 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Open Farm Tools</title>
+  <meta property="og:title" content="Open Farm Tools" />
+  <meta property="og:image" content={new URL(u('/og.jpg'), Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href={u('/mark-final.png')} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body style={`--bg-field:url(${u('/bg-field.jpg')})`}>
   <div id="splash" role="dialog" aria-label="Welcome">
     <canvas id="bgc" aria-hidden="true"></canvas>
     <div class="final">
-      <img class="logo" src={u('/hero.png')} alt="Open Farm Tools" />
+      <img class="logo" src={u('/logo-goat.png')} alt="Open Farm Tools" />
       <p class="quote">“Not your keys, not your cows.”</p>
       <button id="enter" type="button">{d.explore}</button>
     </div>
@@ -216,7 +219,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   @keyframes scene { 0% { opacity: 0; transform: scale(1.5); } 25% { opacity: 1; } 75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.88); } }
   #splash .final { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; visibility: hidden; opacity: 0; animation: reveal 1s ease-out .2s forwards; }
   @keyframes reveal { from { opacity: 0; visibility: visible; transform: scale(.94); } to { opacity: 1; visibility: visible; transform: none; } }
-  #splash .logo { width: min(72vw, 500px); height: auto; filter: drop-shadow(0 0 16px rgba(255,255,255,.5)) drop-shadow(0 0 46px rgba(154,92,255,.85)); animation: glow2 3.4s ease-in-out infinite; }
+  #splash .logo { width: auto; height: min(50vh, 520px); max-width: 86vw; object-fit: contain; height: auto; filter: drop-shadow(0 0 16px rgba(255,255,255,.5)) drop-shadow(0 0 46px rgba(154,92,255,.85)); animation: glow2 3.4s ease-in-out infinite; }
   @keyframes glow2 { 50% { filter: drop-shadow(0 0 24px rgba(255,255,255,.75)) drop-shadow(0 0 80px rgba(154,92,255,1)); } }
   #splash .final .quote, #splash .final button { animation: none; }
   #splash #skip { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: 18px; z-index: 2; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: rgba(15,13,23,.7); color: var(--mute); font: 500 14px Archivo, sans-serif; cursor: pointer; animation: gone .4s ease 9.5s forwards; }
@@ -256,6 +259,11 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '+'; color: var(--vio); font-size: 26px; line-height: 1; }
   details[open] summary::after { content: '–'; }
+  .hero { position: relative; isolation: isolate; }
+  .hero::before { content: ''; position: absolute; z-index: -1; right: -8%; top: -4%; width: min(980px, 95vw); aspect-ratio: 1.28; background: var(--bg-field) center / cover no-repeat; opacity: .5; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); pointer-events: none; }
+  .kitcard { position: relative; overflow: hidden; }
+  .kitcard::before { content: ''; position: absolute; inset: 0; background: var(--bg-field) center / cover no-repeat; opacity: .3; mix-blend-mode: screen; pointer-events: none; }
+  .kitcard > * { position: relative; }
   .faq { margin-top: 30px; max-width: 70ch; }
   details { border-bottom: 1px solid var(--line); padding: 16px 0; }
   summary { cursor: pointer; font-weight: 500; }
